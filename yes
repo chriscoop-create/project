@@ -1,0 +1,222 @@
+main emthos runs the program and test all the parts of the store and cart and order
+
+name method returns the product name
+
+price returns product price 
+
+type returns a short letter that represents the product categpory
+
+The addToCart method adds a product into the customer’s cart.
+
+The getCart method returns the list of products currently in the cart.
+
+The sub method calculates the subtotal by adding together the prices of all items in the order.
+
+The total method calculates the final price by applying the discount, tax, and shipping rules.
+
+The Product constructor sets the name and price when a product is created.
+
+The Elec constructor creates an electronics product using the parent Product constructor.
+
+The Cloth constructor creates a clothing product using the parent Product constructor.
+
+The Groc constructor creates a grocery product using the parent Product constructor.
+
+The User constructor sets the user ID when a user is created.
+
+The Customer constructor creates a customer and sets up an empty cart.
+
+The Order constructor creates an order and stores the cart items along with the discount, tax, and shipping rules.
+
+--------------
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
+
+public class ShopTest
+{
+   public static void main(String[] args)
+   {
+      ArrayList<Product> store = new ArrayList<>();
+      store.add(new Elec("tv", 200));
+      store.add(new Elec("cam", 120));
+      store.add(new Cloth("tee", 25));
+      store.add(new Groc("milk", 4));
+
+      Customer c = new Customer("u1");
+
+      Predicate<Product> isElec = p -> p.type().equals("E");
+      List<Product> elecOnly = store.stream()
+            .filter(isElec)
+            .collect(Collectors.toList());
+
+      List<Product> search = store.stream()
+            .filter(p -> p.name().contains("i"))
+            .collect(Collectors.toList());
+
+      c.addToCart(store.get(0));
+      c.addToCart(store.get(3));
+
+      Function<Double, Double> discount = x -> x >= 100 ? 10.0 : 0.0;
+      Function<Double, Double> tax = x -> x * 0.08;
+      Function<Double, Double> ship = x -> x >= 50 ? 0.0 : 5.0;
+
+      Order o = new Order(c.getCart(), discount, tax, ship);
+
+      System.out.println("electronics:");
+      print(elecOnly);
+
+      System.out.println("\nsearch:");
+      print(search);
+
+      System.out.println("\nsubtotal: " + o.sub());
+      System.out.println("total: " + o.total());
+   }
+
+   public static void print(List<Product> list)
+   {
+      for (Product p : list)
+      {
+         System.out.println(p.name() + " $" + p.price() + " " + p.type());
+      }
+   }
+}
+
+abstract class Product
+{
+   private String n;
+   private double p;
+
+   public Product(String n, double p)
+   {
+      this.n = n;
+      this.p = p;
+   }
+
+   public String name()
+   {
+      return n;
+   }
+
+   public double price()
+   {
+      return p;
+   }
+
+   public abstract String type();
+}
+
+class Elec extends Product
+{
+   public Elec(String n, double p)
+   {
+      super(n, p);
+   }
+
+   public String type()
+   {
+      return "E";
+   }
+}
+
+class Cloth extends Product
+{
+   public Cloth(String n, double p)
+   {
+      super(n, p);
+   }
+
+   public String type()
+   {
+      return "C";
+   }
+}
+
+class Groc extends Product
+{
+   public Groc(String n, double p)
+   {
+      super(n, p);
+   }
+
+   public String type()
+   {
+      return "G";
+   }
+}
+
+abstract class User
+{
+   private String id;
+
+   public User(String id)
+   {
+      this.id = id;
+   }
+
+   public String getId()
+   {
+      return id;
+   }
+}
+
+class Customer extends User
+{
+   private ArrayList<Product> cart;
+
+   public Customer(String id)
+   {
+      super(id);
+      cart = new ArrayList<>();
+   }
+
+   public void addToCart(Product p)
+   {
+      cart.add(p);
+   }
+
+   public ArrayList<Product> getCart()
+   {
+      return cart;
+   }
+}
+
+class Order
+{
+   private ArrayList<Product> items;
+   private Function<Double, Double> disc;
+   private Function<Double, Double> tax;
+   private Function<Double, Double> ship;
+
+   public Order(ArrayList<Product> items,
+                Function<Double, Double> disc,
+                Function<Double, Double> tax,
+                Function<Double, Double> ship)
+   {
+      this.items = new ArrayList<>(items);
+      this.disc = disc;
+      this.tax = tax;
+      this.ship = ship;
+   }
+
+   public double sub()
+   {
+      double sum = 0;
+      for (Product p : items)
+      {
+         sum = sum + p.price();
+      }
+      return sum;
+   }
+
+   public double total()
+   {
+      double s = sub();
+      double d = disc.apply(s);
+      double t = tax.apply(s - d);
+      double sh = ship.apply(s);
+      return (s - d) + t + sh;
+   }
+}
