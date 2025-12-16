@@ -1,4 +1,4 @@
-main emthos runs the program and test all the parts of the store and cart and order
+main mwthod runs the program and test all the parts of the store and cart and order
 
 name method returns the product name
 
@@ -6,27 +6,27 @@ price returns product price
 
 type returns a short letter that represents the product categpory
 
-The addToCart method adds a product into the customer’s cart.
+addToCart method adds a product into the customers cart
 
-The getCart method returns the list of products currently in the cart.
+getCart method returns the list of products currently in the cart
 
-The sub method calculates the subtotal by adding together the prices of all items in the order.
+sub method calculates the subtotal by adding together the prices of all items in the order
 
-The total method calculates the final price by applying the discount, tax, and shipping rules.
+total method calculates the final price by applying the discount, tax, and shipping rules
 
-The Product constructor sets the name and price when a product is created.
+Product constructor sets the name and price when a product is created
 
-The Elec constructor creates an electronics product using the parent Product constructor.
+Elec constructor creates an electronics product using the parent Product constructor
 
-The Cloth constructor creates a clothing product using the parent Product constructor.
+Cloth constructor creates a clothing product using the parent Product constructor
 
-The Groc constructor creates a grocery product using the parent Product constructor.
+Groc constructor creates a grocery product using the parent Product constructor
 
-The User constructor sets the user ID when a user is created.
+User constructor sets the user ID when a user is created
 
-The Customer constructor creates a customer and sets up an empty cart.
+Customer constructor creates a customer and sets up an empty cart
 
-The Order constructor creates an order and stores the cart items along with the discount, tax, and shipping rules.
+Order constructor creates an order and stores the cart items along with the discount, tax, and shipping rules
 
 --------------
 import java.util.ArrayList;
